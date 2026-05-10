@@ -1,0 +1,60 @@
+table 'Box Office Power2'
+	lineageTag: caeeeeee-ab17-4ae2-993c-b6b9d26a0471
+
+	measure 'Box Office Power Metric2' =
+			
+			VAR _selected = SELECTEDVALUE('Box Office Power2'[Box Office Power2 Fields])
+			RETURN SWITCH(
+			    TRUE(),
+			    _selected = NAMEOF('Measure'[Total Box Office]),     [Total Box Office],
+			    _selected = NAMEOF('Measure'[Net Worth (Avg)]),      [Net Worth (Avg)],
+			    _selected = NAMEOF('Measure'[Box Office per Movie]), [Box Office per Movie]
+			)
+		lineageTag: f773ee22-a1fc-4ae5-afdc-4a1b5e31dade
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Box Office Power2'
+		lineageTag: 911ca7a1-60ec-400a-9b43-3a43b245e244
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Box Office Power2 Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Box Office Power2 Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Box Office Power2 Fields'
+		lineageTag: b0a82c7a-4e7f-49d8-b239-0d52e63149df
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Box Office Power2 Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Box Office Power2 Order'
+		formatString: 0
+		lineageTag: 4d150577-a46d-4c50-84ea-b6da5f8d6ef9
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Box Office Power2' = calculated
+		mode: import
+		source =
+				{
+				    ("Total Box Office", NAMEOF('Measure'[Total Box Office]), 0),
+				    ("Net Worth (Avg)", NAMEOF('Measure'[Net Worth (Avg)]), 1),
+				    ("Box Office per Movie", NAMEOF('Measure'[Box Office per Movie]), 2)
+				}
+
+	annotation PBI_Id = 72fd8639e22d4aafac743eddaa18bece
+

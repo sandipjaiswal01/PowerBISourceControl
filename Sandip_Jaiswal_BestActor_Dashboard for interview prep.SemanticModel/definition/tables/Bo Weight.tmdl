@@ -1,0 +1,28 @@
+table 'Bo Weight'
+	lineageTag: 220a747a-952e-4484-904c-c1d808dce3ab
+
+	measure 'Bo Weight Value' = SELECTEDVALUE('Bo Weight'[Bo Weight], 3)
+		lineageTag: 1855a46d-a9d7-494e-a979-c8fe1dfb33bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Bo Weight'
+		lineageTag: 30f43072-52b3-49f7-8672-b2b56f5298da
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Bo Weight' = calculated
+		mode: import
+		source = GENERATESERIES(1, 10, 0.5)
+
+	annotation PBI_Id = 9663c3573c3c4844bf0b57613c3354f2
+

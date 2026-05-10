@@ -1,0 +1,93 @@
+table BoxOffice
+	lineageTag: e1d36e23-85ae-4373-9744-a7a10ea06dcb
+
+	measure 'BO Efficiency Score' = ```
+			
+			DIVIDE(
+			    SUMX(BoxOffice, BoxOffice[BoxOfficeTotal]),
+			    CALCULATE(SUM(AcademyNominations[Nominations])),
+			    0
+			)
+			
+			```
+		lineageTag: 71ebe762-ab13-49ea-b45f-8fdbe8d62fd4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BO Efficiency Score1' =
+			
+			DIVIDE(
+			SUM(BoxOffice[BoxOfficeTotal]),
+			SUM(AcademyNominations[Nominations]),
+			0
+			)
+		lineageTag: 5ca5ebe7-3e42-4d43-9af1-86dc983852b0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Rank
+		dataType: int64
+		formatString: 0
+		lineageTag: efe67b4c-f93b-448f-968c-b9527324586b
+		summarizeBy: sum
+		sourceColumn: Rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actor
+		dataType: string
+		lineageTag: 5eba0204-50df-4654-94b1-b4f62bd15dc3
+		summarizeBy: none
+		sourceColumn: Actor
+
+		annotation SummarizationSetBy = Automatic
+
+	column BoxOfficeTotal
+		dataType: int64
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 5619a6a6-531b-4306-9812-a43c10037802
+		summarizeBy: sum
+		sourceColumn: BoxOfficeTotal
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Movies
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f6aeb39-e278-43ae-91cb-1552777eb939
+		summarizeBy: sum
+		sourceColumn: Movies
+
+		annotation SummarizationSetBy = User
+
+	column BoxOfficeAvg
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f936867-9dee-4a47-bcf8-e5a6de11dba8
+		summarizeBy: average
+		sourceColumn: BoxOfficeAvg
+
+		annotation SummarizationSetBy = User
+
+	column Decade = INT(BoxOffice[Rank]/50)*10 + 1960
+		formatString: 0
+		lineageTag: a22c51c3-a6bb-4542-8363-67fa6c9713b7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BoxOffice-5fe35121-a7bf-47a4-97aa-2efea1333b7f = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\joice\Downloads\PowerBI_CleanData.xlsx"), null, true),
+				    BoxOffice_Sheet = Source{[Item="BoxOffice",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(BoxOffice_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Rank", Int64.Type}, {"Actor", type text}, {"BoxOfficeTotal", Int64.Type}, {"Movies", Int64.Type}, {"BoxOfficeAvg", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

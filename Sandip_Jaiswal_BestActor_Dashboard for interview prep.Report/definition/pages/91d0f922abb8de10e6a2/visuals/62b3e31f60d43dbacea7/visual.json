@@ -1,0 +1,145 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "62b3e31f60d43dbacea7",
+  "position": {
+    "x": 307.88177339901478,
+    "y": 263.23891625615767,
+    "z": 8000,
+    "height": 318.6576354679803,
+    "width": 845.13546798029563,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimActor"
+                    }
+                  },
+                  "Property": "Actor"
+                }
+              },
+              "queryRef": "DimActor.Actor",
+              "nativeQueryRef": "Actor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "GOAT Score Dynamic 2"
+                }
+              },
+              "queryRef": "Measure.GOAT Score Dynamic 2",
+              "nativeQueryRef": "GOAT Score Dynamic 2"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimActor"
+                        }
+                      },
+                      "Property": "Wins"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(DimActor.Wins)",
+              "nativeQueryRef": "Sum of Wins"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "AcademyAwards_Multi"
+                        }
+                      },
+                      "Property": "TotalAwards"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(AcademyAwards_Multi.TotalAwards)",
+              "nativeQueryRef": "Sum of TotalAwards"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "NetWorth"
+                        }
+                      },
+                      "Property": "NetWorthUSD"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(NetWorth.NetWorthUSD)",
+              "nativeQueryRef": "Sum of NetWorthUSD"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BoxOffice"
+                        }
+                      },
+                      "Property": "BoxOfficeTotal"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BoxOffice.BoxOfficeTotal)",
+              "nativeQueryRef": "Sum of BoxOfficeTotal"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Measure"
+                  }
+                },
+                "Property": "GOAT Score Dynamic 2"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

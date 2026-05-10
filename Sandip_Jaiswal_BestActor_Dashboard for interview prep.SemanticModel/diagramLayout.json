@@ -1,0 +1,524 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 489.5
+          },
+          "nodeIndex": "AcademyAwards_Multi",
+          "nodeLineageTag": "03e4ef64-288c-4175-8a57-e6d775f24ac9",
+          "size": {
+            "height": 189,
+            "width": 283
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 1027,
+            "y": 0
+          },
+          "nodeIndex": "AcademyNominations",
+          "nodeLineageTag": "45afc15c-e5f9-42a6-b84a-f9689869504d",
+          "size": {
+            "height": 389,
+            "width": 268
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 323.70000000000005,
+            "y": 0
+          },
+          "nodeIndex": "BoxOffice",
+          "nodeLineageTag": "e1d36e23-85ae-4373-9744-a7a10ea06dcb",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "GoldenGlobes",
+          "nodeLineageTag": "cae51cb1-f2bb-4c3c-97a7-7994fd1f2fc2",
+          "size": {
+            "height": 243,
+            "width": 234
+          },
+          "zIndex": 21
+        },
+        {
+          "location": {
+            "x": 743,
+            "y": 467
+          },
+          "nodeIndex": "NetWorth",
+          "nodeLineageTag": "83505fec-23ca-4bee-9040-6a4544ff78c4",
+          "size": {
+            "height": 207,
+            "width": 234
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 727,
+            "y": 131
+          },
+          "nodeIndex": "AwardFilms",
+          "nodeLineageTag": "2b96b731-f810-490e-a404-94399a772f77",
+          "size": {
+            "height": 236,
+            "width": 234
+          },
+          "zIndex": 20
+        },
+        {
+          "location": {
+            "x": 445.5,
+            "y": 269
+          },
+          "nodeIndex": "DimActor",
+          "nodeLineageTag": "d01bcf02-1062-469a-b6d2-0ed6ba06d2f9",
+          "size": {
+            "height": 313,
+            "width": 234
+          },
+          "zIndex": 26
+        },
+        {
+          "location": {
+            "x": 1038,
+            "y": 487
+          },
+          "nodeIndex": "DimYear",
+          "nodeLineageTag": "42e1afb1-92f7-4ef9-887f-6bc52badee96",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 15,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 1030,
+            "y": 577.25
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "2aec4ebf-f0d1-4328-ac1d-e32a5a621a57",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 17,
+          "expandedHeight": 248
+        },
+        {
+          "location": {
+            "x": 1039,
+            "y": 407
+          },
+          "nodeIndex": "DimFilm",
+          "nodeLineageTag": "c0794e56-b92e-42e5-99f2-d26f983815f0",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 13,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 730.5,
+            "y": 0
+          },
+          "nodeIndex": "Measure",
+          "nodeLineageTag": "e37f90ca-88d9-45bc-8054-d0e9d868cb72",
+          "size": {
+            "height": 72,
+            "width": 228
+          },
+          "zIndex": 12,
+          "expandedHeight": 440
+        },
+        {
+          "location": {
+            "x": 1748.5,
+            "y": 269.5
+          },
+          "nodeIndex": "Award Pedigree",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 22,
+          "expandedHeight": 152
+        },
+        {
+          "location": {
+            "x": 2032.5,
+            "y": 269.5
+          },
+          "nodeIndex": "Box Office Power",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 23,
+          "expandedHeight": 152
+        },
+        {
+          "location": {
+            "x": 1378.5,
+            "y": 397.625
+          },
+          "nodeIndex": "Parameter_BoxOfficePower",
+          "nodeLineageTag": "8931dde3-9dba-47b5-9c79-f24bacf71c99",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 24
+        },
+        {
+          "location": {
+            "x": 1704.5,
+            "y": 363.625
+          },
+          "nodeIndex": "Parameter_AwardPedigree",
+          "nodeLineageTag": "bdf8f2c3-230c-4804-8094-db6036b69ed8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 25
+        },
+        {
+          "location": {
+            "x": 2316.5,
+            "y": 288.625
+          },
+          "nodeIndex": "Refresh Query",
+          "nodeLineageTag": "27c9474d-f474-4a53-bc33-108b0c56c22b",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 2600.5,
+            "y": 228.625
+          },
+          "nodeIndex": "Oscar Weight",
+          "nodeLineageTag": "6fc63266-76cd-4212-a753-19ae92f37606",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 2884.5,
+            "y": 228.625
+          },
+          "nodeIndex": "Bo Weight",
+          "nodeLineageTag": "220a747a-952e-4484-904c-c1d808dce3ab",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 3168.5,
+            "y": 228.625
+          },
+          "nodeIndex": "Networth Weight",
+          "nodeLineageTag": "aec159b7-c9e8-4192-90fb-7271411f7da8",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 3452.5,
+            "y": 228.625
+          },
+          "nodeIndex": "Golden Globes Weight",
+          "nodeLineageTag": "36df5e37-4770-42f7-9d44-da9ac3e52e1f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 3736.5,
+            "y": 264.625
+          },
+          "nodeIndex": "Award Pedigree2",
+          "nodeLineageTag": "ad8cd909-6ae3-4cb5-8c03-72b6f5aeb511",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 4020.5,
+            "y": 264.625
+          },
+          "nodeIndex": "Box Office Power2",
+          "nodeLineageTag": "caeeeeee-ab17-4ae2-993c-b6b9d26a0471",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 4304.5,
+            "y": 228.625
+          },
+          "nodeIndex": "Oscar Weight2",
+          "nodeLineageTag": "306afc8c-4673-4abd-bd51-bdf70c09711e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 4588.5,
+            "y": 228.625
+          },
+          "nodeIndex": "BO Weight2",
+          "nodeLineageTag": "7f1bfe12-9cf7-42f2-bef1-81ac8834789f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 4872.5,
+            "y": 228.625
+          },
+          "nodeIndex": "Network Weight2",
+          "nodeLineageTag": "1115f163-2443-4775-9f85-465d0976a503",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 5156.5,
+            "y": 228.625
+          },
+          "nodeIndex": "Golden Globes Weight 2",
+          "nodeLineageTag": "06dc1ef3-431f-4c46-beb5-588a223bb1ee",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 11
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 64,
+            "y": 320
+          },
+          "nodeIndex": "AcademyNominations",
+          "nodeLineageTag": "45afc15c-e5f9-42a6-b84a-f9689869504d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1005,
+            "y": 286
+          },
+          "nodeIndex": "AwardFilms",
+          "nodeLineageTag": "2b96b731-f810-490e-a404-94399a772f77",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 716,
+            "y": 13
+          },
+          "nodeIndex": "AcademyAwards_Multi",
+          "nodeLineageTag": "03e4ef64-288c-4175-8a57-e6d775f24ac9",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 491,
+            "y": 276
+          },
+          "nodeIndex": "DimActor",
+          "nodeLineageTag": "d01bcf02-1062-469a-b6d2-0ed6ba06d2f9",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 145,
+            "y": 0
+          },
+          "nodeIndex": "BoxOffice",
+          "nodeLineageTag": "e1d36e23-85ae-4373-9744-a7a10ea06dcb",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 738,
+            "y": 514
+          },
+          "nodeIndex": "NetWorth",
+          "nodeLineageTag": "83505fec-23ca-4bee-9040-6a4544ff78c4",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Layout - Oscar",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 2,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "GoldenGlobes",
+          "nodeLineageTag": "cae51cb1-f2bb-4c3c-97a7-7994fd1f2fc2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 360,
+            "y": 166
+          },
+          "nodeIndex": "DimActor",
+          "nodeLineageTag": "d01bcf02-1062-469a-b6d2-0ed6ba06d2f9",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 808,
+            "y": 0
+          },
+          "nodeIndex": "BoxOffice",
+          "nodeLineageTag": "e1d36e23-85ae-4373-9744-a7a10ea06dcb",
+          "size": {
+            "height": 298,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 396
+          },
+          "nodeIndex": "NetWorth",
+          "nodeLineageTag": "83505fec-23ca-4bee-9040-6a4544ff78c4",
+          "size": {
+            "height": 201,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Layout GG",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

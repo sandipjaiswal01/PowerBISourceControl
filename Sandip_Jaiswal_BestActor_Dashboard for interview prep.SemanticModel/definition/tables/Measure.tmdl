@@ -1,0 +1,541 @@
+table Measure
+	lineageTag: e37f90ca-88d9-45bc-8054-d0e9d868cb72
+
+	measure 'Total Box Office' = Sum(BoxOffice[BoxOfficeTotal])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 395b35df-1c37-4acd-9bd2-e6d69544ef29
+
+	measure 'Avg Box Office Per MovieAvg Per Movie' = AVERAGE(BoxOffice[BoxOfficeAvg])
+		lineageTag: 9b31e5b5-17e2-45b9-aef3-1eef1de67cd7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Oscar Wins' = SUM(AcademyNominations[Wins])
+		formatString: 0
+		lineageTag: f1be897f-afa3-4c08-95ae-b84fec7b3d36
+
+	measure 'Total Noms' = SUM(AcademyNominations[Nominations])
+		formatString: 0
+		lineageTag: aa2dcc38-c1eb-4e05-8be4-781eccb12856
+
+	measure 'Win Rate %' = DIVIDE([Total Oscar Wins], [Total Noms], 0)
+		lineageTag: 4f547ff8-4a38-421a-aace-8f0e4e5c45ed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GG Win Count GG Wins' = COUNTROWS(GoldenGlobes)
+		formatString: 0
+		lineageTag: e0df1850-e48b-4456-b41b-6a28c7e282c0
+
+	measure 'Net Worth (Avg)' = AVERAGE(NetWorth[NetWorthUSD])
+		lineageTag: 2e344faf-cb72-4c97-bae4-04fd498f8857
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Wins' =
+			
+			SUM('AcademyNominations'[Wins])
+		formatString: 0
+		lineageTag: 19c2ac34-6a3f-4d8e-97af-d29734fce935
+
+	measure 'Total Nominations' = SUM(DimActor[Nominations])
+		formatString: 0
+		lineageTag: db5ae9d5-6ae4-4344-ba68-614df2223d17
+
+	measure 'Highest Single Actor Name' =
+			
+			MAXX(
+			    TOPN(
+			        1,
+			        ALLSELECTED(BoxOffice[Actor]),
+			        [BoxOfficeTotal],
+			        DESC
+			    ),
+			    BoxOffice[Actor]
+			)
+		lineageTag: 14adf9f1-5920-419d-942c-d8701fe71285
+
+	measure BoxOfficeTotal = SUM(BoxOffice[BoxOfficeTotal])
+		formatString: 0
+		lineageTag: abcd010b-d064-450b-ae1e-b8461010504f
+
+	measure 'Max Box Office' = MAXX(ALL(BoxOffice), BoxOffice[BoxOfficeTotal])
+		formatString: 0
+		lineageTag: fc94df62-9ed4-4c95-8de5-883136ba3efe
+
+	measure 'Best Avg Per Movie' = MAXX(ALL(BoxOffice), BoxOffice[BoxOfficeAvg])
+		formatString: 0
+		lineageTag: 36afeba9-c5a0-4077-844e-408d813b8ddf
+
+	measure 'Most Movies' = MAXX(ALL(BoxOffice), BoxOffice[Movies])
+		formatString: 0
+		lineageTag: f5025e4f-1c8d-4592-abdb-04fcb8731e22
+
+	measure 'Top 10 Combined BO' =
+			
+			VAR total = CALCULATE(
+			    SUMX(TOPN(10, BoxOffice, [BoxOfficeTotal], DESC), [BoxOfficeTotal])
+			)
+			RETURN
+			"$" & FORMAT(total / 1000000000, "0.0") & "bn"
+		lineageTag: 172edd9a-68e8-4582-ab85-b71442568f52
+
+	measure 'Best Win Rate' = MAXX(FILTER(ALL(AcademyNominations), AcademyNominations[Nominations]>=5), DIVIDE(AcademyNominations[Wins], AcademyNominations[Nominations],0))
+		formatString: 0%;-0%;0%
+		lineageTag: 8523de51-c882-4c56-a6a9-03e3ed89e722
+
+	measure 'Total GG Wins' = COUNT(GoldenGlobes[Film])
+		formatString: 0
+		lineageTag: 3552e012-7675-4f4e-863c-c27dc6f7fa68
+
+	measure 'Total Domestic Box Office' =
+			
+			SUM(BoxOffice[BoxOfficeTotal])
+		formatString: 0
+		lineageTag: 170cbb19-4c33-4dd8-8447-73ad72c98037
+
+	measure 'Actor BO' = CALCULATE(SUM(BoxOffice[BoxOfficeTotal]), ALLEXCEPT(BoxOffice, BoxOffice[Actor]))
+		formatString: 0
+		displayFolder: Additional Measures
+		lineageTag: b6156362-5f4c-4612-bd13-25ccbd3551ef
+
+	measure 'BO Efficiency Score2' = DIVIDE( CALCULATE(SUM(BoxOffice[BoxOfficeTotal])), CALCULATE(SUM(DimActor[Nominations])), 0)
+		lineageTag: 9586aaee-940b-4851-af9e-7c228da263f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Actor Rank' =
+			
+			RANKX(
+			    ALL(DimActor[Actor]),
+			    [GOAT Score],
+			    ,
+			    DESC,
+			    DENSE
+			)
+		formatString: 0
+		displayFolder: Additional Measures
+		lineageTag: 6733680b-f17c-4363-a45f-c5e026b607ca
+
+	measure 'GOAT Score' = ```
+			
+			VAR BOScore = 
+			    DIVIDE(SUM(BoxOffice[BoxOfficeTotal]), 1000000000) * 3
+			VAR OscarScore = 
+			    SUM(AcademyAwards_Multi[TotalAwards]) * 5
+			VAR WealthScore = 
+			    DIVIDE(SUM(NetWorth[NetWorthUSD]), 1000000000) * 2
+			RETURN 
+			    ROUND(BOScore + OscarScore + WealthScore, 1)
+			```
+		displayFolder: Additional Measures
+		lineageTag: 4f3a7dd9-d6c8-45cb-bfe9-c1e98b1e018a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GOAT Rank' =
+			
+			RANKX(
+			    ALLSELECTED(DimActor[Actor]),
+			    [GOAT Score],
+			    ,
+			    DESC,
+			    DENSE
+			)
+		formatString: 0
+		displayFolder: Additional Measures
+		lineageTag: 7a13b74e-3e78-45e6-aeec-9ff74e170a52
+
+	measure 'GOAT Champion' = ```
+			
+			VAR TopActor = 
+			    TOPN(
+			        1,
+			        VALUES(DimActor[Actor]),
+			        [GOAT Score],
+			        DESC
+			    )
+			RETURN
+			    CONCATENATEX(TopActor, DimActor[Actor])
+			```
+		displayFolder: Additional Measures
+		lineageTag: ac81d4bc-bbee-40ff-b345-f0041dd0a393
+
+	measure 'Highest BO Actor' = ```
+			
+			VAR TopActor = 
+			    TOPN(
+			        1,
+			        VALUES(DimActor[Actor]),
+			        [Total Box Office],
+			        DESC
+			    )
+			RETURN
+			    CONCATENATEX(TopActor, DimActor[Actor])
+			```
+		lineageTag: 465cd969-f911-4708-98d1-f1125ddf4bb6
+
+	measure 'Most Oscars Actor' =
+			
+			CALCULATE(
+			    FIRSTNONBLANK(AcademyAwards_Multi[Actor], 1),
+			    FILTER(
+			        AcademyAwards_Multi,
+			        AcademyAwards_Multi[TotalAwards] = MAXX(
+			            AcademyAwards_Multi,
+			            AcademyAwards_Multi[TotalAwards]
+			        )
+			    )
+			)
+		lineageTag: 9a6b2174-5a84-4a66-9e1c-bf716bb434b1
+
+	measure 'Highest NW Actor' =
+			
+			CALCULATE(
+			    FIRSTNONBLANK(NetWorth[Actor], 1),
+			    FILTER(
+			        NetWorth,
+			        NetWorth[NetWorthUSD] = MAXX(
+			            NetWorth,
+			            NetWorth[NetWorthUSD]
+			        )
+			    )
+			)
+		lineageTag: 4f4d76a8-e095-4c4f-bf6e-a57476b4806d
+
+	measure 'GOAT Oscar Wins' =
+			
+			SUM(AcademyAwards_Multi[TotalAwards])
+		formatString: 0
+		displayFolder: Additional Measures
+		lineageTag: 002a31d9-b13b-4889-bbd3-29c34d7d660c
+
+	measure 'BO Rank Dynamic' =
+			
+			Var x = RANKX(
+			    ALLSELECTED(DimActor[Actor]),
+			    CALCULATE(SUM(BoxOffice[BoxOfficeTotal])),
+			    ,
+			    DESC,
+			    DENSE
+			)
+			Var Cnt = IF(HASONEVALUE(DimActor[Actor]), 1,2)
+			RETURN
+			 If(cnt = 1, x, BLANK())
+		formatString: 0
+		displayFolder: Additional Measures
+		lineageTag: a4c995b0-6b8e-40ce-a06c-8d8f94c78471
+
+	measure 'Oscar Per Billion' =
+			
+			DIVIDE(
+			    [GOAT Oscar Wins],
+			    DIVIDE([BoxOfficeTotal], 1000000000),
+			    0
+			)
+		lineageTag: 4582774d-198a-48ec-86d2-1cddb8b6c2e7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GG Per Billion' =
+			
+			DIVIDE(
+			    [GG Win Count GG Wins],
+			    DIVIDE([BoxOfficeTotal], 1000000000),
+			    0
+			)
+		lineageTag: 85ee997f-8855-4690-9250-45ab6df3559d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Career Longevity' =
+			
+			VAR CurrentActor = SELECTEDVALUE(DimActor[Actor])
+			RETURN
+			CALCULATE(
+			    MAX(DimActor[LastNomYear]) - MIN(Dimactor[FirstNomYear]),
+			    Dimactor[Actor] = CurrentActor
+			)
+		formatString: 0
+		displayFolder: Additional Measures
+		lineageTag: ff9f8e58-91f6-4e46-9a05-5d37e86ac1f4
+
+	measure 'Commercial vs Critical' =
+			
+			IF(
+			    [GOAT Oscar Wins] = 0,
+			    BLANK(),
+			    DIVIDE([BoxOfficeTotal], [GOAT Oscar Wins], BLANK())
+			)
+		displayFolder: Additional Measures
+		lineageTag: 2bbaa909-4cfc-47f2-8942-41ee76ef372f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Movies' = SUM(BoxOffice[Movies])
+		formatString: 0
+		displayFolder: Additional Measures
+		lineageTag: b30a8188-87cd-48fd-b7ac-d633d2fc0e4b
+
+	measure 'Box Office per Movie' = MAX('BoxOffice'[BoxOfficeAvg])
+		formatString: 0
+		lineageTag: 1852dda5-0146-4512-befa-b03e5d32393d
+
+	measure 'Normalized Box Office' = DIVIDE(SUM(BoxOffice[BoxOfficeTotal]), MAXX(ALL(BoxOffice),BoxOffice[BoxOfficeTotal]))
+		displayFolder: Additional Measures
+		lineageTag: 004e4eba-e9b1-42df-bf6e-6cec6bf031f3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Normalized GG Wins' = DIVIDE([Total GG Wins], CALCULATE([Total GG Wins], ALL(GoldenGlobes)))
+		displayFolder: Additional Measures
+		lineageTag: 4e6e4394-b108-4df7-92e0-9ba29b924c21
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Normalized Networth' = DIVIDE(SUM(NetWorth[NetWorthUSD]), MAXX(ALL(NetWorth),NetWorth[NetWorthUSD]))
+		displayFolder: Additional Measures
+		lineageTag: 22f22ae9-7ebb-49eb-85ca-5fbdaa163a52
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Normalized Nominations' = DIVIDE(SUM('AcademyNominations'[Nominations]), MAXX(ALL('AcademyNominations'), 'AcademyNominations'[Nominations]))
+		displayFolder: Additional Measures
+		lineageTag: 33b1384a-1ab7-49f2-a970-cd03ba84ab33
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Normalized Oscar Wins' = DIVIDE(SUM('AcademyNominations'[Wins]), MAXX(ALL('AcademyNominations'), 'AcademyNominations'[Wins]))
+		displayFolder: Additional Measures
+		lineageTag: 0a141114-4dc7-482e-9e3e-c4a06e84d63b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Normalized Wins' = DIVIDE(SUM('AcademyNominations'[Wins]), MAXX(ALL('AcademyNominations'), 'AcademyNominations'[Wins]))
+		displayFolder: Additional Measures
+		lineageTag: 75b488a2-3b79-4054-b5db-7c51859bbbf4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total NetWorth' = SUM(NetWorth[NetWorthUSD])
+		formatString: 0
+		displayFolder: Additional Measures
+		lineageTag: 3f3b1d33-093c-4182-8801-10c0ccada5ff
+
+	measure 'Top Award Pedigree Actor' =
+			
+			CALCULATE(
+			    FIRSTNONBLANK(DimActor[Actor], 1),
+			    TOPN(1, ALL(DimActor[Actor]), [Award Pedigree Metric], DESC)
+			)
+		displayFolder: Additional Measures
+		lineageTag: 7f79d09a-77b4-43a9-9b49-51d92bed7785
+
+	measure 'Top Award Pedigree Value' =
+			
+			MAXX(ALL(DimActor[Actor]), [Award Pedigree Metric])
+		formatString: 0
+		displayFolder: Additional Measures
+		lineageTag: b2fbf189-b077-4376-a99a-6580b8da70d1
+
+	measure 'Top Box Office Power' =
+			
+			CALCULATE(
+			    FIRSTNONBLANK(DimActor[Actor], 1),
+			    TOPN(1, ALL(DimActor[Actor]), [Box Office Power Metric], DESC)
+			)
+		displayFolder: Additional Measures
+		lineageTag: d4adb12d-a2ad-4563-b174-e94806f5625b
+
+	measure 'Top Box Office Value' =
+			
+			MAXX(ALL(DimActor[Actor]), [Box Office Power Metric])
+		displayFolder: Additional Measures
+		lineageTag: 23c9534f-ff11-4fec-aafb-ce992d0201a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top Combined Actor' =
+			
+			CALCULATE(
+			    FIRSTNONBLANK(DimActor[Actor], 1),
+			    TOPN(1, ALL(DimActor[Actor]), [GOAT Score], DESC)
+			)
+		displayFolder: Additional Measures
+		lineageTag: 678d4537-e8b2-41fc-ac8d-9bf19fdad267
+
+	measure '% of Career' =
+			
+			DIVIDE(
+			    SUM(BoxOffice[BoxOfficeTotal]),
+			    CALCULATE(SUM(BoxOffice[BoxOfficeTotal]))
+			)
+		displayFolder: Additional Measures
+		lineageTag: 7d3ace24-c0f7-4418-8495-57722f27b84e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Calculate All' = CALCULATE([Total Box Office], ALL(DimActor[Gender]))
+		formatString: 0
+		displayFolder: Additional Measures for Calculated function
+		lineageTag: 2f48eac2-37f6-4d7e-99d5-30889ac2827e
+
+	measure 'Measure calculate M' = CALCULATE([Total Box Office], DimActor[Gender] = "M")
+		formatString: 0
+		displayFolder: Additional Measures for Calculated function
+		lineageTag: 55d33a4a-ad08-4f1a-b37f-493aa32791c9
+
+	measure 'Measure AllSELECTED' =
+			CALCULATE([Total Box Office], ALLSELECTED(DimActor))
+			-- Respects slicer but removes visual filters
+		formatString: 0
+		displayFolder: Additional Measures for Calculated function
+		lineageTag: e7f1ea08-1736-478f-815b-d6c4b270c3c5
+
+	measure 'Measure KEEP filter' =
+			CALCULATE([Total Box Office], KEEPFILTERS(DimActor[Actor] = "Abigail Breslin"))
+			-- Keeps existing filters AND adds new one
+		formatString: 0
+		displayFolder: Additional Measures for Calculated function
+		lineageTag: 0cf901f8-77c0-494a-9310-19acd8ae705a
+
+	measure 'BO Rank Dynamic2' =
+			
+			VAR x = RANKX(
+			    ALLSELECTED(DimActor[Actor]),
+			    CALCULATE(SUM(BoxOffice[BoxOfficeTotal])),
+			    ,
+			    DESC,
+			    DENSE
+			)
+			RETURN
+			IF(HASONEVALUE(DimActor[Actor]), x, BLANK())
+		formatString: 0
+		displayFolder: Additional Measures for Calculated function
+		lineageTag: e290aea7-3541-420c-adcc-6b67800de46a
+
+	measure 'BO Rank Dynamic3' = ```
+			
+			VAR x = RANKX(
+			    ALLSELECTED(DimActor[Actor]),
+			    CALCULATE(SUM(BoxOffice[BoxOfficeTotal])),
+			    ,
+			    DESC,
+			    DENSE
+			)
+			RETURN x
+			
+			```
+		formatString: 0
+		displayFolder: Additional Measures
+		lineageTag: 77fd6ca0-9d4e-47fd-942b-ab4fc1ab244c
+
+	measure 'Last Refresh Date' =
+			
+			FORMAT(
+			    MAX('Refresh Query'[Refresh Query]),
+			    "MMM DD, YYYY HH:MM AM/PM"
+			)
+		displayFolder: Additional Measures
+		lineageTag: b8a63c81-afc0-4a2f-b62f-7a0ddffafc19
+
+	measure 'GOAT Score Dynamic 1' = ```
+			
+			VAR BOScore = 
+			    DIVIDE(SUM(BoxOffice[BoxOfficeTotal]), 1000000000) 
+			    * [Bo Weight Value]
+			VAR OscarScore = 
+			    SUM(AcademyAwards_Multi[TotalAwards]) 
+			    * [Oscar Weight Value]
+			VAR WealthScore = 
+			    DIVIDE(SUM(NetWorth[NetWorthUSD]), 1000000000) 
+			    * [Networth Weight Value]
+			VAR GGScore = 
+			    [Total GG Wins]
+			    * [Golden Globes Weight Value]
+			
+			VAR Result = ROUND(BOScore + OscarScore + WealthScore + 'Golden Globes Weight'[Golden Globes Weight Value], 1)
+			
+			RETURN
+			IF(HASONEVALUE(DimActor[Actor]), Result, BLANK())
+			```
+		displayFolder: Additional Measures
+		lineageTag: 5974e300-3b46-47cd-8cc7-7bd58c92b958
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GOAT Score Dynamic 2' = ```
+			
+			VAR BOScore = 
+			    DIVIDE(SUM(BoxOffice[BoxOfficeTotal]), 1000000000) 
+			    * [BO Weight2 Value]
+			VAR OscarScore = 
+			    SUM(AcademyAwards_Multi[TotalAwards]) 
+			    * [Oscar Weight2 Value]
+			VAR WealthScore = 
+			    DIVIDE(SUM(NetWorth[NetWorthUSD]), 1000000000) 
+			    * [Network Weight2 Value]
+			VAR GGScore = 
+			    [Total GG Wins]
+			    * [Golden Globes Weight Value 2]
+			
+			VAR Result = ROUND(BOScore + OscarScore + WealthScore + 'Golden Globes Weight'[Golden Globes Weight Value], 1)
+			
+			RETURN
+			IF(HASONEVALUE(DimActor[Actor]), Result, BLANK())
+			```
+		displayFolder: Additional Measures
+		lineageTag: 689cdddd-283d-43bf-9f79-cbd183653867
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Actor BO ALLEXCEPT' = CALCULATE(SUM(BoxOffice[BoxOfficeTotal]), ALLEXCEPT(BoxOffice, BoxOffice[Actor]))
+		formatString: 0
+		displayFolder: Additional Measures for Calculated function
+		lineageTag: 789df477-f1fd-4961-9db2-cb756533501f
+
+	measure 'Actor BO ALLEXCEPT2' = CALCULATE(SUM(BoxOffice[BoxOfficeTotal]), ALLEXCEPT(DimActor, DimActor[Actor]))
+		formatString: 0
+		displayFolder: Additional Measures for Calculated function
+		lineageTag: 6e35b160-d2d5-4f84-bafe-c3c0fdaa7373
+
+	measure 'BO Rank Dynamic Country' =
+			
+			VAR SelectedCountry = SELECTEDVALUE(DimActor[Country], "All")
+			VAR x = RANKX(
+			    FILTER(
+			        ALLSELECTED(DimActor[Actor]),
+			        LOOKUPVALUE(
+			            DimActor[Country],
+			            DimActor[Actor], DimActor[Actor]
+			        ) = SelectedCountry
+			        || SelectedCountry = "All"
+			    ),
+			    CALCULATE(SUM(BoxOffice[BoxOfficeTotal])),
+			    ,
+			    DESC,
+			    DENSE
+			)
+			VAR Cnt = IF(HASONEVALUE(DimActor[Actor]), 1, 2)
+			RETURN
+			    IF(Cnt = 1, x, BLANK())
+		formatString: 0
+		lineageTag: 0768079b-b6d3-4c62-820f-8830ccfa8374
+
+	column Column
+		dataType: string
+		lineageTag: 9c93ff28-3088-4bed-b637-178505c7080f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measure-96a2f502-7e91-4649-92c1-cc2f1ebf0c45 = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 7b6b274cf77e44708e7f4be27e5f46f3
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

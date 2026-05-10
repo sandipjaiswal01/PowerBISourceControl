@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Sandip_Jaiswal_BestActor_Dashboard for interview prep"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f3c448ff-472e-4e1a-87c4-63cd8913d9c5"
+  }
+}

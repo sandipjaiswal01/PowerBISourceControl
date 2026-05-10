@@ -1,0 +1,109 @@
+table AwardFilms
+	lineageTag: 2b96b731-f810-490e-a404-94399a772f77
+
+	column Film
+		dataType: string
+		lineageTag: 6fab8f9e-d601-4b49-be7e-4f144ecb7ec0
+		summarizeBy: none
+		sourceColumn: Film
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: 7979a80b-12bc-4e82-8270-9b9104368557
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Awards
+		dataType: string
+		lineageTag: 12f0dd7a-9ece-4804-b493-ff80d26fa5cf
+		summarizeBy: none
+		sourceColumn: Awards
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nominations
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f81ebc8-74fa-4a80-abf9-bd12eecf64f2
+		summarizeBy: sum
+		sourceColumn: Nominations
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_Clean
+		dataType: string
+		lineageTag: 5a3c99a5-ce94-4d5b-b8ae-62c786b40fb0
+		summarizeBy: none
+		sourceColumn: Year_Clean
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Awards_Numeric =
+			
+			IF(
+			    CONTAINSSTRING([Awards], "("),
+			    BLANK(),
+			    IFERROR(VALUE([Awards]), BLANK())
+			)
+		lineageTag: bcfaafcc-7617-48a1-b3a1-6599c2820066
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Is_Best_Picture = ```
+			
+			VAR currentYear = [Year_Clean]
+			VAR currentAwards = [Awards_Numeric]
+			VAR currentFilm = [Film]
+			VAR maxAwardsThisYear = 
+			    CALCULATE(
+			        MAX('AwardFilms'[Awards_Numeric]),
+			        FILTER('AwardFilms', 'AwardFilms'[Year_Clean] = currentYear)
+			    )
+			VAR topFilmThisYear = 
+			    CALCULATE(
+			        MIN('AwardFilms'[Film]),
+			        FILTER(
+			            'AwardFilms',
+			            'AwardFilms'[Year_Clean] = currentYear &&
+			            'AwardFilms'[Awards_Numeric] = maxAwardsThisYear &&
+			            NOT(CONTAINSSTRING('AwardFilms'[Awards], "("))
+			        )
+			    )
+			RETURN
+			IF(
+			    currentAwards = maxAwardsThisYear &&
+			    currentFilm = topFilmThisYear &&
+			    NOT(CONTAINSSTRING([Awards], "(")) &&
+			    currentAwards > 0,
+			    1,
+			    0
+			)
+			```
+		formatString: 0
+		lineageTag: 38384e1f-68c3-4bbc-bd55-a291796097af
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AwardFilms-2bbc53ff-4940-446e-96db-691fad0cbdca = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\joice\Downloads\PowerBI_CleanData.xlsx"), null, true),
+				    AwardFilms_Sheet = Source{[Item="AwardFilms",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(AwardFilms_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Film", type any}, {"Year", type any}, {"Awards", type any}, {"Nominations", Int64.Type}, {"Year_Clean", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,28 @@
+table 'Network Weight2'
+	lineageTag: 1115f163-2443-4775-9f85-465d0976a503
+
+	measure 'Network Weight2 Value' = SELECTEDVALUE('Network Weight2'[Network Weight2], 5)
+		lineageTag: c3a99b6d-72a2-40b9-9df6-d0e3947bc08e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Network Weight2'
+		lineageTag: 03736e0a-d6eb-49e8-9421-f7a45e788cfd
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Network Weight2' = calculated
+		mode: import
+		source = GENERATESERIES(0, 10, 0.5)
+
+	annotation PBI_Id = 56a419ceb08c469780e5db5a2efa454f
+

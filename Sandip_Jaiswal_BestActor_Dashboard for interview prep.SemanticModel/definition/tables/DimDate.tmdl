@@ -1,0 +1,134 @@
+table DimDate
+	lineageTag: 2aec4ebf-f0d1-4328-ac1d-e32a5a621a57
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f913022f-215e-4647-8571-7a54b0e87fe1
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 976234b0-5ae3-456b-a527-06c8049fc70d
+			defaultHierarchy: LocalDateTable_0fe52580-24d2-4f2b-b309-9e983dc3bf73.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 405517ba-2fc9-4a5b-b40e-bbaed71ca869
+		summarizeBy: none
+		sourceColumn: Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Period
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c6ab849-08b5-4198-9d7b-aff65633f7cd
+		summarizeBy: sum
+		sourceColumn: Period
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 08e3a062-06cb-46f0-b9bb-7933ad5b0082
+		summarizeBy: sum
+		sourceColumn: DayOfMonth
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: a74e346a-5f40-4acc-b2ad-f0476b3abf04
+		summarizeBy: none
+		sourceColumn: Month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: c7e9c955-9561-46e4-9fc1-55ef4054fa61
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sorting Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: e264caf5-a689-43a2-a102-bfae6ee1c75f
+		summarizeBy: sum
+		sourceColumn: Sorting Order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				Source = (StartDate as date, EndDate as date, optional Culture as nullable text) as table =>
+				let
+				DayCount = Duration.Days(Duration.From(EndDate - StartDate)),
+				Source = List.Dates(StartDate,DayCount,#duration(1,0,0,0)),
+				TableFromList = Table.FromList(Source, Splitter.SplitByNothing()),
+				ChangedType = Table.TransformColumnTypes(TableFromList,{{"Column1", type date}}),
+				RenamedColumns = Table.RenameColumns(ChangedType,{{"Column1", "Date"}}),
+				InsertYear = Table.AddColumn(RenamedColumns, "Year", each Date.Year([Date])),
+				InsertQuarter = Table.AddColumn(InsertYear, "QuarterOfYear", each Date.QuarterOfYear([Date])),
+				InsertMonth = Table.AddColumn(InsertQuarter, "MonthOfYear", each Date.Month([Date])),
+				InsertDay = Table.AddColumn(InsertMonth, "DayOfMonth", each Date.Day([Date])),
+				InsertDayInt = Table.AddColumn(InsertDay, "DateInt", each [Year] * 10000 + [MonthOfYear] * 100 + [DayOfMonth]),
+				InsertMonthName = Table.AddColumn(InsertDayInt, "Month", each Date.ToText([Date], "MMM", Culture), type text),
+				InsertCalendarMonth = Table.AddColumn(InsertMonthName, "MonthName", each (try(Text.Range([Month],0,3)) otherwise [Month]) & "'" & Text.Range(Number.ToText([Year]),2,2)),
+				InsertCalendarQtr = Table.AddColumn(InsertCalendarMonth, "QuarterInCalendar", each "Q" & Number.ToText([QuarterOfYear]) & " " & Number.ToText([Year])),
+				InsertDayWeek = Table.AddColumn(InsertCalendarQtr, "DayInWeek", each Date.DayOfWeek([Date])),
+				InsertDayName = Table.AddColumn(InsertDayWeek, "DayOfWeekName", each Date.ToText([Date], "ddd", Culture), type text),
+				InsertWeekEnding = Table.AddColumn(InsertDayName, "WeekEnding", each Date.EndOfWeek([Date]), type date),
+				InsertWeekStarting = Table.AddColumn(InsertWeekEnding, "WeekStart", each Date.StartOfWeek([Date]), type date)
+				in
+				InsertWeekStarting,
+				#"Invoked FunctionSource" = Source(#date(2025, 1, 1), #date(2026, 12, 1), null),
+				    #"Filtered Rows2" = Table.SelectRows(#"Invoked FunctionSource", each true),
+				#"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows2",{{"MonthOfYear", Int64.Type}, {"QuarterOfYear", Int64.Type}, {"DayOfMonth", Int64.Type}, {"DayInWeek", Int64.Type}}),
+				#"Duplicated Column" = Table.DuplicateColumn(#"Changed Type", "Date", "Date - Copy"),
+				#"Calculated Week of Year" = Table.TransformColumns(#"Duplicated Column",{{"Date - Copy", Date.WeekOfYear}}),
+				#"Renamed Columns" = Table.RenameColumns(#"Calculated Week of Year",{{"Date - Copy", "WeekofMonth"}}),
+				#"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Year", Int64.Type}, {"DateInt", Int64.Type}, {"MonthName", type text}, {"QuarterInCalendar", type text}}),
+				#"Added Custom" = Table.AddColumn(#"Changed Type1", "Sorting Order", each [Year]*100 + [MonthOfYear]),
+				#"Filtered Rows" = Table.SelectRows(#"Added Custom", each true),
+				#"Changed Type2" = Table.TransformColumnTypes(#"Filtered Rows",{{"Sorting Order", Int64.Type}, {"Year", type text}}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Changed Type2", each [Date] > #date(1950, 12, 31) and [Date] <= Date.EndOfMonth(DateTime.Date(DateTime.LocalNow()))),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Filtered Rows1",{{"MonthOfYear", "Period"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns1",{"DayInWeek", "WeekStart", "WeekEnding", "WeekofMonth", "QuarterInCalendar", "DayOfWeekName", "DateInt", "QuarterOfYear"}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Removed Columns",{{"Year", Int64.Type}}),
+				    #"Filtered Rows3" = Table.SelectRows(#"Changed Type3", each [Date] >= DateTime.Date(RangeStart) and [Date] <= DateTime.Date(RangeEnd))
+				in
+				    #"Filtered Rows3"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

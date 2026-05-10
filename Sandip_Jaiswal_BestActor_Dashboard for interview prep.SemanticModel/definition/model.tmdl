@@ -1,0 +1,49 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["AcademyAwards_Multi","AcademyNominations","BoxOffice","GoldenGlobes","NetWorth","AwardFilms","DimDate","RangeEnd","RangeStart","Refresh Query"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table AcademyAwards_Multi
+ref table AcademyNominations
+ref table BoxOffice
+ref table GoldenGlobes
+ref table NetWorth
+ref table AwardFilms
+ref table Measure
+ref table DimActor
+ref table DimYear
+ref table DimDate
+ref table DateTableTemplate_83c6bf6e-5660-4de8-a27c-89cbf908e4c8
+ref table LocalDateTable_0fe52580-24d2-4f2b-b309-9e983dc3bf73
+ref table DimFilm
+ref table 'Award Pedigree'
+ref table 'Box Office Power'
+ref table Parameter_AwardPedigree
+ref table Parameter_BoxOfficePower
+ref table 'Refresh Query'
+ref table 'Oscar Weight'
+ref table 'Bo Weight'
+ref table 'Networth Weight'
+ref table 'Golden Globes Weight'
+ref table 'Award Pedigree2'
+ref table 'Box Office Power2'
+ref table 'Oscar Weight2'
+ref table 'BO Weight2'
+ref table 'Network Weight2'
+ref table 'Golden Globes Weight 2'
+
+ref role Male_Tenant
+ref role Director_All
+ref role Female_Tenant
+
+ref cultureInfo en-US
+

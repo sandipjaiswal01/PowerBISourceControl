@@ -1,0 +1,68 @@
+table GoldenGlobes
+	lineageTag: cae51cb1-f2bb-4c3c-97a7-7994fd1f2fc2
+
+	column Year
+		dataType: string
+		lineageTag: 268531d5-160b-40fe-a31b-870eccef6fd3
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 1bae5727-72dd-4571-ab5c-24f55b8a32f6
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: string
+		lineageTag: 09725081-82e0-41c3-90e3-d399c361bc51
+		summarizeBy: none
+		sourceColumn: Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actor
+		dataType: string
+		lineageTag: 48b6edd4-3828-4b07-b6b7-03248de11628
+		summarizeBy: none
+		sourceColumn: Actor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Film
+		dataType: string
+		lineageTag: 86a7fa5a-abf2-4194-9907-87aa52a96253
+		summarizeBy: none
+		sourceColumn: Film
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_Clean = VALUE(LEFT(GoldenGlobes[Year], 4))
+		dataType: string
+		lineageTag: 68736530-48df-4316-91fc-5a1415459992
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition GoldenGlobes-64af3631-a2e6-45bc-af2c-0b68218efca9 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\joice\Downloads\PowerBI_CleanData.xlsx"), null, true),
+				    GoldenGlobes_Sheet = Source{[Item="GoldenGlobes",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(GoldenGlobes_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Year", type text}, {"Category", type text}, {"Role", type text}, {"Actor", type text}, {"Film", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

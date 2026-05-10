@@ -1,0 +1,28 @@
+table 'Golden Globes Weight 2'
+	lineageTag: 06dc1ef3-431f-4c46-beb5-588a223bb1ee
+
+	measure 'Golden Globes Weight Value 2' = SELECTEDVALUE('Golden Globes Weight 2'[Golden Globes Weight], 5)
+		lineageTag: 34246949-6e8b-46f2-9c6a-2b78b9ef7223
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Golden Globes Weight'
+		lineageTag: fcd5f33b-6ee7-4c0c-8abe-87e085d4bb21
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Golden Globes Weight 2' = calculated
+		mode: import
+		source = GENERATESERIES(1, 10, 0.5)
+
+	annotation PBI_Id = 06c4f45439ff4493a48d88ffc2fcd901
+

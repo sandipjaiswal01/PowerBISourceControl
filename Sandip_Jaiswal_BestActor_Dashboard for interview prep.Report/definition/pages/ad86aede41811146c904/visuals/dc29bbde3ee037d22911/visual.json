@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "dc29bbde3ee037d22911",
+  "position": {
+    "x": 412.65671641791045,
+    "y": 80.238805970149258,
+    "z": 2000,
+    "height": 376.99502487562188,
+    "width": 542.56716417910445,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimActor"
+                    }
+                  },
+                  "Property": "Actor"
+                }
+              },
+              "queryRef": "DimActor.Actor",
+              "nativeQueryRef": "Actor",
+              "active": true
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Award Pedigree2"
+                    }
+                  },
+                  "Property": "Award Pedigree Metric2"
+                }
+              },
+              "queryRef": "Award Pedigree2.Award Pedigree Metric2",
+              "nativeQueryRef": "Award Pedigree Metric2",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Box Office Power2"
+                    }
+                  },
+                  "Property": "Box Office Power Metric2"
+                }
+              },
+              "queryRef": "Box Office Power2.Box Office Power Metric2",
+              "nativeQueryRef": "Box Office Power Metric2"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "Bookmark8d282965bc7927b85916",
+      "displayName": "Actor Info",
+      "children": [
+        "Bookmarka3e99186e4dcdb4de85b",
+        "Bookmark25c61ea71b80dece394b",
+        "Bookmark8df838cc890c8857af39",
+        "Bookmarkca62948b008d74ffdf82"
+      ]
+    },
+    {
+      "name": "15e5f3d66b57e2290a50"
+    },
+    {
+      "name": "789b3f6b1658460e0d74"
+    },
+    {
+      "name": "f997600e6e8973174b44"
+    }
+  ]
+}

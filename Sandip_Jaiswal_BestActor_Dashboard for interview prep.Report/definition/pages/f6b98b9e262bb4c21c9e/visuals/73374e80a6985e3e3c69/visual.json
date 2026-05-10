@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "73374e80a6985e3e3c69",
+  "position": {
+    "x": 309.86721144024511,
+    "y": 40.531154239019408,
+    "z": 2000,
+    "height": 638.03881511746681,
+    "width": 471.99182839632277,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimActor"
+                    }
+                  },
+                  "Property": "Actor"
+                }
+              },
+              "queryRef": "DimActor.Actor",
+              "nativeQueryRef": "Actor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Total Box Office"
+                }
+              },
+              "queryRef": "Measure.Total Box Office",
+              "nativeQueryRef": "Total Box Office",
+              "displayName": "Total Box Office"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimActor"
+                    }
+                  },
+                  "Property": "Nominations"
+                }
+              },
+              "queryRef": "DimActor.Nominations",
+              "nativeQueryRef": "Nominations",
+              "displayName": "Nominations"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parameter_BoxOfficePower"
+                    }
+                  },
+                  "Property": "Parameter_BoxOfficePower"
+                }
+              },
+              "index": 1,
+              "length": 1
+            },
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parameter_AwardPedigree"
+                    }
+                  },
+                  "Property": "Award Pedigree Test"
+                }
+              },
+              "index": 2,
+              "length": 1
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimActor"
+                  }
+                },
+                "Property": "Actor"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

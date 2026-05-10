@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "a8901a12ac77dc70cc57",
+  "position": {
+    "x": 311.74406604747162,
+    "y": 150.58823529411765,
+    "z": 0,
+    "height": 488.75128998968006,
+    "width": 952.40454076367382,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Career Longevity"
+                }
+              },
+              "queryRef": "Measure.Career Longevity",
+              "nativeQueryRef": "Career Longevity"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "BO Rank Dynamic3"
+                }
+              },
+              "queryRef": "Measure.BO Rank Dynamic3",
+              "nativeQueryRef": "BO Rank Dynamic3"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Measure AllSELECTED"
+                }
+              },
+              "queryRef": "Measure.Measure AllSELECTED",
+              "nativeQueryRef": "Measure AllSELECTED"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Actor BO ALLEXCEPT2"
+                }
+              },
+              "queryRef": "Measure.Actor BO ALLEXCEPT2",
+              "nativeQueryRef": "Actor BO ALLEXCEPT2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimActor"
+                    }
+                  },
+                  "Property": "Actor"
+                }
+              },
+              "queryRef": "DimActor.Actor",
+              "nativeQueryRef": "Actor"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Measure"
+                  }
+                },
+                "Property": "Actor BO ALLEXCEPT2"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

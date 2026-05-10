@@ -1,0 +1,118 @@
+table AcademyNominations
+	lineageTag: 45afc15c-e5f9-42a6-b84a-f9689869504d
+
+	column Actor
+		dataType: string
+		lineageTag: f728f5ca-f870-463b-bbb0-11e2118e640f
+		summarizeBy: none
+		sourceColumn: Actor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: e96b6bae-ed57-4381-b3cf-5a31d0655576
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Born
+		dataType: string
+		lineageTag: cd295e4c-e73b-44a1-91da-a9caa1df8b36
+		summarizeBy: none
+		sourceColumn: Born
+
+		annotation SummarizationSetBy = Automatic
+
+	column Died
+		dataType: string
+		lineageTag: e6ff5ec6-7693-4e83-82e3-abbabb96da12
+		summarizeBy: none
+		sourceColumn: Died
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: f43b0424-4554-4670-b0e1-ae090ef9bb63
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nominations
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c865e16-9dc8-4bd6-a22f-0b89ca43fa8a
+		summarizeBy: sum
+		sourceColumn: Nominations
+
+		annotation SummarizationSetBy = Automatic
+
+	column Wins
+		dataType: int64
+		formatString: 0
+		lineageTag: af1822b6-05ff-4dcb-9a56-ba134153af37
+		summarizeBy: sum
+		sourceColumn: Wins
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleType
+		dataType: string
+		lineageTag: 5f09de97-5991-4cd3-8104-4a1de36f41c7
+		summarizeBy: none
+		sourceColumn: RoleType
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstFilm
+		dataType: string
+		lineageTag: 5772ad72-a76f-4411-ab00-4fedff34c353
+		summarizeBy: none
+		sourceColumn: FirstFilm
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstNomYear
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2ddb6333-b010-4319-8788-4acd044b0fef
+		summarizeBy: sum
+		sourceColumn: FirstNomYear
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastNomYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 52cce13f-4e80-4c04-864b-f0abb3965cbb
+		summarizeBy: sum
+		sourceColumn: LastNomYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleCategory = IF(AcademyNominations[RoleType]="L","Lead only", IF(AcademyNominations[RoleType]="S","Supporting only","Both"))
+		lineageTag: a04a5a2a-57d4-4386-a62a-6056e629d9dc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AcademyNominations-7ae3d72d-e7e8-427f-880d-b1db9622d9ff = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\joice\Downloads\PowerBI_CleanData.xlsx"), null, true),
+				    AcademyNominations_Sheet = Source{[Item="AcademyNominations",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(AcademyNominations_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Actor", type text}, {"Gender", type text}, {"Born", type any}, {"Died", type any}, {"Age", Int64.Type}, {"Nominations", Int64.Type}, {"Wins", Int64.Type}, {"RoleType", type text}, {"FirstFilm", type text}, {"FirstNomYear", Int64.Type}, {"LastNomYear", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,35 @@
+table DimFilm
+	isHidden
+	lineageTag: c0794e56-b92e-42e5-99f2-d26f983815f0
+
+	column Film
+		isHidden
+		lineageTag: 5a3b52db-5465-4c15-bc80-c3d293b2fb3d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Film]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimFilm = calculated
+		mode: import
+		source =
+				
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        UNION(
+				            SELECTCOLUMNS(
+				                FILTER(AwardFilms, NOT ISBLANK(AwardFilms[Film])),
+				                "Film", TRIM(AwardFilms[Film])
+				            ),
+				            SELECTCOLUMNS(
+				                FILTER(GoldenGlobes, NOT ISBLANK(GoldenGlobes[Film])),
+				                "Film", TRIM(GoldenGlobes[Film])
+				            )
+				        ),
+				        "Film", [Film]
+				    )
+				)
+
+	annotation PBI_Id = 11e510c1909e419ea952280afa503545
+

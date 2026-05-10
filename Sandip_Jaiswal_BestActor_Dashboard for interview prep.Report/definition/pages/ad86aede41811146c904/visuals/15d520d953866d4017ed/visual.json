@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "15d520d953866d4017ed",
+  "position": {
+    "x": 0,
+    "y": 401.19402985074629,
+    "z": 3000,
+    "height": 290.38805970149252,
+    "width": 312.03980099502485,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "listSlicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Award Pedigree"
+                    }
+                  },
+                  "Property": "Award Pedigree"
+                }
+              },
+              "queryRef": "Award Pedigree.Award Pedigree",
+              "nativeQueryRef": "Award Pedigree",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

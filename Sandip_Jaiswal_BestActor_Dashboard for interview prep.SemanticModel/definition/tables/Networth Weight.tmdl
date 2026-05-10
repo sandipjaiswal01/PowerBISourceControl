@@ -1,0 +1,28 @@
+table 'Networth Weight'
+	lineageTag: aec159b7-c9e8-4192-90fb-7271411f7da8
+
+	measure 'Networth Weight Value' = SELECTEDVALUE('Networth Weight'[Networth Weight], 2)
+		lineageTag: b2df18a5-53cd-42d0-9189-4c48061d8bf2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Networth Weight'
+		lineageTag: 6b4ddc3a-d0f2-4277-abb5-0a2d654eee85
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Networth Weight' = calculated
+		mode: import
+		source = GENERATESERIES(1, 10, 0.5)
+
+	annotation PBI_Id = 383d3af036784cc98cac2690dea8be8b
+

@@ -1,0 +1,21 @@
+relationship 976234b0-5ae3-456b-a527-06c8049fc70d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_0fe52580-24d2-4f2b-b309-9e983dc3bf73.Date
+
+relationship 837ddc02-5b73-f4a5-4b3c-563a4ffda7fe
+	fromColumn: AcademyAwards_Multi.Actor
+	toColumn: DimActor.Actor
+
+relationship fdf476eb-57a1-9580-0134-d0e6e2ba52b2
+	fromColumn: GoldenGlobes.Actor
+	toColumn: DimActor.Actor
+
+relationship a8e50da8-7439-990c-bdb5-76a2ad538513
+	fromColumn: NetWorth.Actor
+	toColumn: DimActor.Actor
+
+relationship 4a2276ef-da37-f28c-e43c-bc6e94a03945
+	fromColumn: BoxOffice.Actor
+	toColumn: DimActor.Actor
+

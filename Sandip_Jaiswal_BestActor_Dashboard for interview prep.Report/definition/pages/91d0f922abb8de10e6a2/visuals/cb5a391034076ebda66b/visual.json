@@ -1,0 +1,172 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "cb5a391034076ebda66b",
+  "position": {
+    "x": 318.6576354679803,
+    "y": 43.103448275862071,
+    "z": 3000,
+    "height": 181.65024630541873,
+    "width": 634.23645320197045,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimActor"
+                    }
+                  },
+                  "Property": "Actor"
+                }
+              },
+              "queryRef": "DimActor.Actor",
+              "nativeQueryRef": "Actor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "GOAT Score Dynamic 1"
+                }
+              },
+              "queryRef": "Measure.GOAT Score Dynamic 1",
+              "nativeQueryRef": "GOAT Score Dynamic 1"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "AcademyAwards_Multi"
+                        }
+                      },
+                      "Property": "TotalAwards"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(AcademyAwards_Multi.TotalAwards)",
+              "nativeQueryRef": "Oscar Wins",
+              "displayName": "Oscar Wins"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Total GG Wins"
+                }
+              },
+              "queryRef": "Measure.Total GG Wins",
+              "nativeQueryRef": "GG Wins",
+              "displayName": "GG Wins"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Total NetWorth"
+                }
+              },
+              "queryRef": "Measure.Total NetWorth",
+              "nativeQueryRef": "NetWorth",
+              "displayName": "NetWorth"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BoxOffice"
+                        }
+                      },
+                      "Property": "BoxOfficeTotal"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BoxOffice.BoxOfficeTotal)",
+              "nativeQueryRef": "BoxOffice Total",
+              "displayName": "BoxOffice Total",
+              "format": "0.0"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Measure"
+                  }
+                },
+                "Property": "GOAT Score Dynamic 1"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnFormatting": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measure.Total NetWorth"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000000D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(BoxOffice.BoxOfficeTotal)"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

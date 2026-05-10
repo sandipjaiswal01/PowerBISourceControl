@@ -1,0 +1,58 @@
+table NetWorth
+	lineageTag: 83505fec-23ca-4bee-9040-6a4544ff78c4
+
+	column Actor
+		dataType: string
+		lineageTag: a849f172-6d8f-4644-827d-4f3b232b5588
+		summarizeBy: none
+		sourceColumn: Actor
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetWorthUSD
+		dataType: int64
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c541dd5d-db6b-4f48-a570-5183d46ac126
+		summarizeBy: sum
+		sourceColumn: NetWorthUSD
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: string
+		isHidden
+		lineageTag: bf427569-6082-461c-b8ff-74cfe826f6b5
+		summarizeBy: none
+		sourceColumn: Age
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: b8783639-709e-473a-a5dc-150808de7948
+		summarizeBy: none
+		sourceColumn: Country
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition NetWorth-e55199f8-167c-4862-8d20-e476a3fbcc63 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\joice\Downloads\PowerBI_CleanData.xlsx"), null, true),
+				    NetWorth_Sheet = Source{[Item="NetWorth",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(NetWorth_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Actor", type text}, {"NetWorthUSD", Int64.Type}, {"Age", Int64.Type}, {"Country", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,28 @@
+table 'Oscar Weight'
+	lineageTag: 6fc63266-76cd-4212-a753-19ae92f37606
+
+	measure 'Oscar Weight Value' = SELECTEDVALUE('Oscar Weight'[Oscar Weight], 5)
+		lineageTag: 375194ac-375a-4f0d-b0da-bd37b94e182a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Oscar Weight'
+		lineageTag: bb6d8af4-139e-4640-8349-265260305492
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Oscar Weight' = calculated
+		mode: import
+		source = GENERATESERIES(1, 10, 0.5)
+
+	annotation PBI_Id = 9ddaf6f8731e4542a8d9cf93c57a82db
+

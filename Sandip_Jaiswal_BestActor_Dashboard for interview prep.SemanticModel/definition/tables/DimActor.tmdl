@@ -1,0 +1,155 @@
+table DimActor
+	lineageTag: d01bcf02-1062-469a-b6d2-0ed6ba06d2f9
+
+	column Actor
+		lineageTag: f0e9be75-b332-4d2e-898a-94108998b715
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Actor]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		lineageTag: d99b51ba-87b1-44e9-b73d-5782ead878fe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Gender]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Born
+		lineageTag: 1ac6e6b7-d487-452d-9089-812671cd46d1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Born]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Died
+		lineageTag: 42bb055a-7f76-49c5-b794-08e56d34ae50
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Died]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: string
+		lineageTag: 9efe689e-b9af-43f1-bafb-4085e1e7a4ce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Age]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstFilm
+		lineageTag: e7582dea-8444-449c-a824-81deb2b2f506
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FirstFilm]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstNomYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 24b01c28-55c8-4f76-b879-73ec027a46f4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [FirstNomYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastNomYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f02aa2d-4795-43cc-a85a-27db644e217b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [LastNomYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nominations
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c2a7d46-4fe2-4350-a334-6693d29f3fa8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Nominations]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Wins
+		formatString: 0
+		lineageTag: 3f295167-abfa-41a4-8d68-74a388be3568
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Wins]
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleCategory
+		lineageTag: 56a55d2c-bba0-4fc8-a123-12f586741279
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RoleCategory]
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleType
+		lineageTag: 39832e30-0e30-4ee4-85f6-575afa80ea9f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RoleType]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		lineageTag: c63ee274-3403-4619-bf3c-107dce565119
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Country]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimActor = calculated
+		mode: import
+		source =
+				
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        SELECTCOLUMNS(
+				            UNION(
+				                SELECTCOLUMNS(BoxOffice,           "Actor", BoxOffice[Actor]),
+				                SELECTCOLUMNS(AcademyNominations,  "Actor", AcademyNominations[Actor]),
+				                SELECTCOLUMNS(AcademyAwards_Multi, "Actor", AcademyAwards_Multi[Actor]),
+				                SELECTCOLUMNS(NetWorth,            "Actor", NetWorth[Actor]),
+				                SELECTCOLUMNS(
+				                    FILTER(GoldenGlobes, NOT(ISBLANK(GoldenGlobes[Actor]))),
+				                    "Actor", GoldenGlobes[Actor]
+				                )
+				            ),
+				            "Actor", [Actor]
+				        ),
+				        "Actor",        [Actor],
+				        "Gender",       LOOKUPVALUE(AcademyNominations[Gender],       AcademyNominations[Actor], [Actor]),
+				        "Born",         LOOKUPVALUE(AcademyNominations[Born],         AcademyNominations[Actor], [Actor]),
+				        "Died",         LOOKUPVALUE(AcademyNominations[Died],         AcademyNominations[Actor], [Actor]),
+				        "Age",          COALESCE(
+				                            INT(LOOKUPVALUE(AcademyNominations[Age], AcademyNominations[Actor], [Actor])),
+				                            INT(LOOKUPVALUE(NetWorth[Age],           NetWorth[Actor],            [Actor]))
+				                        ),
+				        "Country",      LOOKUPVALUE(NetWorth[Country],               NetWorth[Actor],            [Actor]),
+				        "FirstFilm",    LOOKUPVALUE(AcademyNominations[FirstFilm],    AcademyNominations[Actor], [Actor]),
+				        "FirstNomYear", LOOKUPVALUE(AcademyNominations[FirstNomYear], AcademyNominations[Actor], [Actor]),
+				        "LastNomYear",  LOOKUPVALUE(AcademyNominations[LastNomYear],  AcademyNominations[Actor], [Actor]),
+				        "Nominations", LOOKUPVALUE(AcademyNominations[Nominations],   AcademyNominations[Actor], [Actor], 0),  -- default value if not found
+				        "Wins",         LOOKUPVALUE(AcademyNominations[Wins],         AcademyNominations[Actor], [Actor]),
+				        "RoleCategory", LOOKUPVALUE(AcademyNominations[RoleCategory], AcademyNominations[Actor], [Actor]),
+				        "RoleType",     LOOKUPVALUE(AcademyNominations[RoleType],     AcademyNominations[Actor], [Actor])
+				    )
+				)
+
+	annotation PBI_Id = bd7283cd8a0a4dc496dea4e4ee9e48dc
+

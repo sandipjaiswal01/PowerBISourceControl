@@ -1,0 +1,29 @@
+table DimYear
+	isHidden
+	lineageTag: 42e1afb1-92f7-4ef9-887f-6bc52badee96
+
+	column Year
+		dataType: string
+		isHidden
+		lineageTag: 25a45d02-1a33-4124-a8fc-36daececeb74
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimYear = calculated
+		mode: import
+		source = ```
+				
+				DISTINCT(
+				    UNION(
+				       
+				        SELECTCOLUMNS(AwardFilms, "Year", AwardFilms[Year_Clean]),
+				        SELECTCOLUMNS(AcademyNominations, "Year", VALUE(AcademyNominations[FirstNomYear]))
+				    )
+				)
+				```
+
+	annotation PBI_Id = b83b96793edc46cba3c8524ed62b8880
+

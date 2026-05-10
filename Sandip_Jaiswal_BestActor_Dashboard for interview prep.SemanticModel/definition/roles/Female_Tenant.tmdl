@@ -1,0 +1,7 @@
+role Female_Tenant
+	modelPermission: read
+
+	tablePermission DimActor = [Gender] == "F"
+
+	annotation PBI_Id = 4c7d2ec13c684fe6a4b299c64d1bd649
+

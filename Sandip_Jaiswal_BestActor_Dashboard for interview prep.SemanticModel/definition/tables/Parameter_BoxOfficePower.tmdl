@@ -1,0 +1,47 @@
+table Parameter_BoxOfficePower
+	lineageTag: 8931dde3-9dba-47b5-9c79-f24bacf71c99
+
+	column Parameter_BoxOfficePower
+		lineageTag: 6d092e9f-cce6-47e7-9c2d-750b817613df
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter_BoxOfficePower Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter_BoxOfficePower Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter_BoxOfficePower Fields'
+		lineageTag: 96adc09c-c412-49aa-a084-b7f14d0f18c8
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter_BoxOfficePower Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter_BoxOfficePower Order'
+		formatString: 0
+		lineageTag: bfd27d65-7ca2-4f74-b68e-6540a24274e2
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Parameter_BoxOfficePower = calculated
+		mode: import
+		source =
+				{
+				    ("Total Box Office", NAMEOF('Measure'[Total Box Office]), 0),
+				    ("Net Worth (Avg)", NAMEOF('Measure'[Net Worth (Avg)]), 1),
+				    ("Avg Box Office Per MovieAvg Per Movie", NAMEOF('Measure'[Avg Box Office Per MovieAvg Per Movie]), 2)
+				}
+
+	annotation PBI_Id = f80090a8547f4728a136017e42ebed4d
+

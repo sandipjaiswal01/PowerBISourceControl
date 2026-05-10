@@ -1,0 +1,61 @@
+table 'Award Pedigree'
+	lineageTag: 0e91ee51-fc12-4cd2-848e-91a12a0f6fb3
+
+	measure 'Award Pedigree Metric' =
+			
+			VAR _selected = SELECTEDVALUE('Award Pedigree'[Award Pedigree Fields])
+			RETURN SWITCH(
+			    TRUE(),
+			    _selected = NAMEOF('DimActor'[Nominations]), SUM('DimActor'[Nominations]),
+			    _selected = NAMEOF('DimActor'[Wins]),         SUM('DimActor'[Wins]),
+			    _selected = NAMEOF('Measure'[Total GG Wins]), [Total GG Wins],
+			    _selected = NAMEOF('Measure'[# Movies]),      [# Movies]
+			)
+		formatString: 0
+		lineageTag: a1558ef8-ac80-4972-a583-63ca67c7b6b4
+
+	column 'Award Pedigree'
+		lineageTag: e9d0e578-f19c-4026-af4a-0235041349a6
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Award Pedigree Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Award Pedigree Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Award Pedigree Fields'
+		lineageTag: 4703c90c-8866-419d-901c-7f2f146c629c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Award Pedigree Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Award Pedigree Order'
+		formatString: 0
+		lineageTag: f68a526f-e4fb-458b-a382-213b614a7cb2
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Award Pedigree' = calculated
+		mode: import
+		source =
+				{
+				    ("Nominations", NAMEOF('DimActor'[Nominations]), 0),
+				    ("Oscar Wins",  NAMEOF('DimActor'[Wins]),         1),
+				    ("GG Wins",     NAMEOF('Measure'[Total GG Wins]), 2),
+				    ("# Movies",    NAMEOF('Measure'[# Movies]),      3)
+				}
+
+	annotation PBI_Id = 9d9dc5bcfaec467197d6bca692d3be1a
+

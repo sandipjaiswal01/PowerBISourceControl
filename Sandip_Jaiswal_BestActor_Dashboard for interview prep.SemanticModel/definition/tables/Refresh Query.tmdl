@@ -1,0 +1,23 @@
+table 'Refresh Query'
+	lineageTag: 27c9474d-f474-4a53-bc33-108b0c56c22b
+
+	column 'Refresh Query'
+		dataType: string
+		lineageTag: d2d7703e-3d6f-4bb8-8815-ed5cb5248077
+		summarizeBy: none
+		sourceColumn: Refresh Query
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Refresh Query' = m
+		mode: import
+		source =
+				let
+				    Source = "#(cr)#(lf)let#(cr)#(lf)    Source = #table(#(cr)#(lf)        type table [LastRefresh = datetime],#(cr)#(lf)        {{DateTime.LocalNow()}}#(cr)#(lf)    )#(cr)#(lf)in#(cr)#(lf)    Source"
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
